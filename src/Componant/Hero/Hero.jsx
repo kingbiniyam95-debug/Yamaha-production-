@@ -11,8 +11,8 @@ function Hero() {
         </p> */}
 
         <h1 id="hero-title">
-          <span>ሀሳብዎን ወደ ልዩ </span>
-          <span className="hero-highlight">የምስል ታሪክ እንቀይራለን</span>
+          <span>ተመልካችን የሚስብ፣ የሚነካና የማይረሳ  </span>
+          <span className="hero-highlight">የምስል ታሪክ ከእኛ ጋር ይፍጠሩ!</span>
         </h1>
 
         <p className="hero-description">

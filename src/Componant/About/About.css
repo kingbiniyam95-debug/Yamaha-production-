@@ -1,57 +1,21 @@
 .about-section {
   display: grid;
-  grid-template-columns: minmax(0, 1.07fr) minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(48px, 5.3vw, 96px);
-  min-height: 820px;
-  padding: 48px 2.5vw 90px;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: unset;
+  padding: 80px 5vw 90px;
   border-top: 1px solid #292929;
   box-sizing: border-box;
   background: #0c0c0c;
   color: #f7f7f7;
 }
 
-.about-image {
-  position: relative;
-  align-self: start;
-  width: min(100%, 500px);
-  aspect-ratio: 2 / 3;
-  margin: 136px auto 0;
-  overflow: hidden;
-  border: 1px solid #353535;
-  border-radius: 24px;
-  background: #f7f7f7;
-}
-
-.about-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
 .about-copy {
-  max-width: 820px;
-}
-
-.about-section.is-visible .about-image {
-  animation: about-image-reveal 700ms cubic-bezier(0.22, 0.68, 0, 1) both;
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
 .about-section.is-visible .about-copy {
   animation: about-copy-reveal 700ms cubic-bezier(0.22, 0.68, 0, 1) 120ms both;
-}
-
-@keyframes about-image-reveal {
-  from {
-    opacity: 0;
-    transform: translateX(-28px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
 }
 
 @keyframes about-copy-reveal {
@@ -138,8 +102,98 @@
   margin-top: 30px;
 }
 
+.about-team {
+  width: 100%;
+  max-width: 1100px;
+  margin: 76px auto 0;
+}
+
+.about-team-title {
+  margin: 0;
+  color: #fafafa;
+  font-size: clamp(32px, 3.2vw, 48px);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+
+.about-team-title span {
+  color: #fa101b;
+}
+
+.about-team-intro {
+  margin: 12px 0 0;
+  color: #c4c4c4;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.about-team-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.about-team-photo {
+  position: relative;
+  grid-column: span 2;
+  aspect-ratio: 1.3;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #303030;
+  border-radius: 18px;
+  background: #151515;
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.about-team-photo:nth-child(-n + 2) {
+  grid-column: span 3;
+  aspect-ratio: 1.55;
+}
+
+.about-team-photo::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+  content: '';
+  pointer-events: none;
+}
+
+.about-team-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+@media (hover: hover) {
+  .about-team-photo:hover {
+    border-color: #fa101b;
+    box-shadow: 0 10px 28px rgba(250, 16, 27, 0.18);
+  }
+
+  .about-team-photo:hover img {
+    transform: scale(1.045);
+  }
+}
+
+.about-team-index {
+  position: absolute;
+  right: 16px;
+  bottom: 13px;
+  z-index: 1;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .about-section.is-visible .about-image,
   .about-section.is-visible .about-copy {
     animation: none;
   }
@@ -147,21 +201,20 @@
   .about-eyebrow::before,
   .about-copy h2 span,
   .about-description,
-  .about-description strong {
+  .about-description strong,
+  .about-team-photo,
+  .about-team-photo img {
     transition: none;
+  }
+
+  .about-team-photo:hover img {
+    transform: none;
   }
 }
 
 @media (max-width: 1100px) {
   .about-section {
-    gap: 44px;
     padding-inline: 30px;
-  }
-
-  .about-image {
-    width: min(100%, 440px);
-    margin-top: 112px;
-    border-radius: 20px;
   }
 
   .about-copy h2 {
@@ -176,16 +229,12 @@
 
 @media (max-width: 900px) {
   .about-section {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 42px;
-    min-height: unset;
     padding: 56px 24px 72px;
   }
 
-  .about-image {
-    width: min(100%, 520px);
-    max-height: min(72vh, 720px);
-    margin-top: 0;
+  .about-team {
+    max-width: 720px;
+    margin-top: 58px;
   }
 
   .about-copy {
@@ -195,16 +244,27 @@
   .about-copy h2 {
     font-size: clamp(44px, 8vw, 68px);
   }
+
+  .about-team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .about-team-photo,
+  .about-team-photo:nth-child(-n + 2) {
+    grid-column: auto;
+    aspect-ratio: 1.25;
+  }
+
+  .about-team-photo:last-child {
+    grid-column: span 2;
+    aspect-ratio: 1.8;
+  }
 }
 
 @media (max-width: 480px) {
   .about-section {
-    gap: 34px;
     padding: 42px 17px 58px;
-  }
-
-  .about-image {
-    border-radius: 17px;
   }
 
   .about-eyebrow {
@@ -230,5 +290,34 @@
 
   .about-description-secondary {
     margin-top: 22px;
+  }
+
+  .about-team {
+    margin-top: 46px;
+  }
+
+  .about-team-intro {
+    font-size: 15px;
+  }
+
+  .about-team-grid {
+    gap: 9px;
+    margin-top: 20px;
+  }
+
+  .about-team-photo,
+  .about-team-photo:nth-child(-n + 2) {
+    aspect-ratio: 1.1;
+    border-radius: 12px;
+  }
+
+  .about-team-photo:last-child {
+    aspect-ratio: 1.6;
+  }
+
+  .about-team-index {
+    right: 10px;
+    bottom: 9px;
+    font-size: 11px;
   }
 }

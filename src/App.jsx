@@ -5,6 +5,7 @@ import About from './Componant/About/About.jsx'
 import Service from './Componant/Service/Service.jsx'
 import TrackRecord from './Componant/TrackRecord/TrackRecord.jsx'
 import Trust from './Componant/Trusted/Trust.jsx'
+import Client from './Componant/Client/Client.jsx'
 import Design from './Componant/Design/Design.jsx'
 import Portfoilo from './Componant/Portfoilo/Portfoilo.jsx'
 import Contact from './Componant/Contact/Contact.jsx'
@@ -50,6 +51,7 @@ function App() {
         <Service />
         <TrackRecord />
         <Trust />
+        <Client />
         <Design />
         <Portfoilo />
         <Contact />

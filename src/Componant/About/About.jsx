@@ -1,6 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
-import yuhamaSocialPoster from '../../assets/Yuhama Social Media Post 1.png'
+import teamPhoto1 from '../../assets/team-grid-1.jpg'
+import teamPhoto2 from '../../assets/team-grid-2.jpg'
+import teamPhoto3 from '../../assets/team-grid-3.jpg'
+import teamPhoto4 from '../../assets/team-grid-5a.jpg'
+import teamPhoto5 from '../../assets/team-grid-5b.jpg'
 import './About.css'
+
+const teamPhotos = [
+  { src: teamPhoto1, alt: 'Production crew setting up equipment at a live event' },
+  { src: teamPhoto2, alt: 'Camera operator filming outdoors with a group' },
+  { src: teamPhoto3, alt: 'Production team gathered around a camera on location' },
+  { src: teamPhoto4, alt: 'Camera operator filming with a crew member' },
+  { src: teamPhoto5, alt: 'Production crew recording a scene outdoors' },
+]
 
 function About() {
   const sectionRef = useRef(null)
@@ -39,14 +51,6 @@ function About() {
       aria-labelledby="about-title"
       ref={sectionRef}
     >
-      <figure className="about-image">
-        <img
-          src={yuhamaSocialPoster}
-          alt="Yuhama Multimedia Production social media poster"
-          loading="lazy"
-        />
-      </figure>
-
       <div className="about-copy">
         <p className="about-eyebrow">ABOUT YUHAMA</p>
         <h2 id="about-title">
@@ -74,6 +78,29 @@ function About() {
         </p>
          
       </div>
+
+      <section className="about-team" aria-labelledby="team-title">
+        <header className="about-team-heading">
+          <p className="about-eyebrow">MEET THE CREW</p>
+          <h3 className="about-team-title" id="team-title">
+            Our team <span>in production.</span>
+          </h3>
+          <p className="about-team-intro">
+            The people and teamwork behind every production.
+          </p>
+        </header>
+
+        <div className="about-team-grid">
+          {teamPhotos.map((photo, index) => (
+            <figure className="about-team-photo" key={photo.src}>
+              <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+              <span className="about-team-index" aria-hidden="true">
+                0{index + 1}
+              </span>
+            </figure>
+          ))}
+        </div>
+      </section>
     </section>
   )
 }

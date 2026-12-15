@@ -12,11 +12,6 @@ const metrics = [
     title: 'Events Covered',
     description: 'ከ 50 በላይ ታላላቅ መድረኮችን እና ኤቨንቶችን (Events) በማዘጋጀት እና በመቅረጽ ውጤታማ ስራ አከናውነናል.',
   },
-  {
-    value: 8,
-    title: 'Social Media Management Clients',
-    description: 'ከ 8 በላይ ለሚሆኑ ታዋቂ ድርጅቶች የተሟላ የሶሻል ሚዲያ ማኔጅመንት (Social Media Management) አገልግሎት እየሰጠን እንገኛለን',
-  },
 ]
 
 function CountUp({ value, delay }) {
