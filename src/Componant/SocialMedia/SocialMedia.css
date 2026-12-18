@@ -1,0 +1,205 @@
+.social-section {
+  padding: 104px 5vw 112px;
+  border-top: 1px solid #252525;
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(250, 16, 27, 0.09), transparent 38%),
+    #0d0d0d;
+}
+
+.social-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 48px;
+  max-width: 1540px;
+  margin: 0 auto 38px;
+}
+
+.social-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 20px;
+  color: #fa101b;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.social-eyebrow::before {
+  width: 36px;
+  height: 2px;
+  background: currentColor;
+  content: '';
+}
+
+.social-heading h2 {
+  margin: 0;
+  font-size: clamp(44px, 5vw, 72px);
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+}
+
+.social-heading h2 span {
+  color: #fa101b;
+}
+
+.social-intro {
+  max-width: 440px;
+  margin: 0 0 5px;
+  color: #b6b6b6;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.7;
+}
+
+.social-account-tabs {
+  display: flex;
+  gap: 8px;
+  max-width: 1200px;
+  margin: 0 auto 14px;
+}
+
+.social-account-tabs button {
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  padding: 13px 18px;
+  border: 1px solid #303030;
+  border-radius: 10px;
+  background: #141414;
+  color: #eee;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+
+.social-account-tabs button span {
+  margin-bottom: 3px;
+  color: #999;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.social-account-tabs button.is-active {
+  border-color: #fa101b;
+  background: rgba(250, 16, 27, 0.1);
+  color: #fff;
+}
+
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.comparison-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: clamp(520px, 72vh, 720px);
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #303030;
+  border-radius: 20px;
+  background: #111;
+}
+
+.comparison-panel figcaption {
+  flex: 0 0 auto;
+  padding: 14px 18px;
+  border-bottom: 1px solid #303030;
+  color: #fa101b;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.comparison-panel img {
+  display: block;
+  width: 100%;
+  height: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 12px;
+  box-sizing: border-box;
+  object-fit: contain;
+  object-position: center;
+}
+
+.social-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 1200px;
+  margin: 18px auto 0;
+  border: 1px solid #2b2b2b;
+  border-radius: 14px;
+  background: #111;
+}
+
+.social-stats div {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  text-align: center;
+}
+
+.social-stats div + div {
+  border-left: 1px solid #2b2b2b;
+}
+
+.social-stats strong {
+  color: #fff;
+  font-size: 18px;
+}
+
+.social-stats span {
+  margin-top: 4px;
+  color: #999;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .social-section {
+    padding: 72px 18px 78px;
+  }
+
+  .social-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .social-account-tabs {
+    overflow-x: auto;
+  }
+
+  .social-account-tabs button {
+    min-width: 132px;
+  }
+
+  .comparison {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-panel {
+    height: min(78vh, 620px);
+    min-height: 430px;
+    border-radius: 14px;
+  }
+
+  .social-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .social-stats div + div {
+    border-top: 1px solid #2b2b2b;
+    border-left: 0;
+  }
+}

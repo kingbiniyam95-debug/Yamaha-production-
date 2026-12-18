@@ -2,7 +2,8 @@ import { useState } from 'react'
 import yuhamCover from '../../assets/Yuham Cover.png'
 import './Navbar.css'
 
-const links = ['Home', 'About', 'Services', 'Portfolio', 'Contact']
+const links = ['Home', 'About', 'Services', 'Social Media', 'Portfolio', 'Contact']
+const getLinkId = (link) => link.toLowerCase().replaceAll(' ', '-')
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -40,7 +41,7 @@ function Navbar() {
         aria-label="Primary navigation"
       >
         {links.map((link) => (
-          <a key={link} href={`#${link.toLowerCase()}`} onClick={closeMenu}>
+          <a key={link} href={`#${getLinkId(link)}`} onClick={closeMenu}>
             {link}
           </a>
         ))}

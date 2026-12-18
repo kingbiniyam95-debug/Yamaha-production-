@@ -7,6 +7,7 @@ import TrackRecord from './Componant/TrackRecord/TrackRecord.jsx'
 import Trust from './Componant/Trusted/Trust.jsx'
 import Client from './Componant/Client/Client.jsx'
 import Design from './Componant/Design/Design.jsx'
+import SocialMedia from './Componant/SocialMedia/SocialMedia.jsx'
 import Portfoilo from './Componant/Portfoilo/Portfoilo.jsx'
 import Contact from './Componant/Contact/Contact.jsx'
 import Footer from './Componant/Footer/Footer.jsx'
@@ -53,6 +54,7 @@ function App() {
         <Trust />
         <Client />
         <Design />
+        <SocialMedia />
         <Portfoilo />
         <Contact />
       </main>
